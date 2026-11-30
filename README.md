@@ -12,7 +12,12 @@ This repository holds two products that share a name, a history and a look:
 | Talk to it from | The website, or any page that loads its scripts | The Onyx app on the PC, your phone (through Tailscale), WhatsApp or SMS |
 | Goes online | Only when its internet switch allows: Wikipedia, Open-Meteo, a dictionary | Only for what you ask: web search, pages, GitHub and other connectors, and Claude or ChatGPT if you turn them on |
 | Where it lives | The top of this repository: [`index.html`](index.html), [`src/`](src), [`host/`](host) | [`agents/`](agents) |
-| Try it | **[gkson-lab.github.io/onyx](https://gkson-lab.github.io/onyx/)** | **[gkson-lab.github.io/onyx/intro](https://gkson-lab.github.io/onyx/intro/)** · [Quick start on Windows](#onyx-agents-quick-start-on-windows) · [Watch the trailer](https://gkson-lab.github.io/onyx/trailer/) |
+| Try it | **[gkson-lab.github.io/onyx](https://gkson-lab.github.io/onyx/)** | **[gkson-lab.github.io/onyx/intro](https://gkson-lab.github.io/onyx/intro/)** · [Live demo of the app, no AI inside](https://gkson-lab.github.io/onyx/mac-demo/) · [Quick start on Windows](#onyx-agents-quick-start-on-windows) · [Watch the trailer](https://gkson-lab.github.io/onyx/trailer/) |
+
+**Onyx Agents demo:** [gkson-lab.github.io/onyx/mac-demo](https://gkson-lab.github.io/onyx/mac-demo/) is the whole
+Onyx Agents app in your browser with no AI inside, to show off its liquid glass: recorded answers stream in, the glass
+reacts, and a bar at the top switches between Standard, Liquid glass and Black chrome. To use it offline, download
+[`mac-demo/Onyx-Demo.html`](mac-demo/Onyx-Demo.html) and double-click it (see [`mac-demo/`](mac-demo)).
 
 Pick **Onyx 3** to try Onyx in seconds, on any device, with nothing to install. Pick **Onyx Agents** for real
 conversations, writing and code from a language model, agents that use tools, reminders that reach your phone, and
