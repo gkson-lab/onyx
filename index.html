@@ -241,6 +241,17 @@
 			*, *::before, *::after { animation: none !important; transition: none !important; }
 		}
 	</style>
+	<!-- Sentry: errors and page-load timings, so breakages get noticed. No replay, no cookies, no IPs, no console lines. -->
+	<script src="https://browser.sentry-cdn.com/11.23.0/bundle.tracing.min.js" integrity="sha384-2YbXV5KQkGzJTAMFjIh8BNUmVNA5y7Y/x5XVi3Yck30DjyxfL8gCvuu2kKpqrYdw" crossorigin="anonymous"></script>
+	<script>
+	  window.Sentry && Sentry.init({
+	    dsn: "https://02c38e5f5bd9e3fe2b3c1a7fefc3b6fc@o4512556870402048.ingest.us.sentry.io/4512556964577280",
+	    environment: /^(localhost|127\.|\[::1\]|$)/.test(location.hostname) ? "development" : "production",
+	    integrations: [Sentry.browserTracingIntegration()],
+	    tracesSampleRate: 0.1,
+	    beforeBreadcrumb: function (b) { return b.category === "console" ? null : b; }
+	  });
+	</script>
 </head>
 <body>
 	<!-- The opening. It is all CSS, so it always finishes; a tap skips it. -->
