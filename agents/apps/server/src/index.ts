@@ -10,6 +10,7 @@ import { sql } from 'kysely';
 import { z } from 'zod';
 import { AgentDef, Channel, TIERS, type ChatMessage } from '@onyx/shared';
 import { createApp, type App } from './app.ts';
+import { Sentry, startSentry } from './sentry.ts';
 import { LOCAL_TIERS, parseTiers, ROOT, tiersPath as currentTiers, writeDotEnv } from './config.ts';
 import { now, today } from './db.ts';
 import { listModels } from './models/provider.ts';
@@ -118,6 +119,8 @@ export async function catchUpSms(app: App): Promise<number> {
 
 export async function buildServer(app: App, o: { tiersPath?: string; webDir?: string; detect?: () => Promise<Hardware>; ollamaFetch?: typeof fetch; tailscale?: RunTailscale; port?: number; warm?: WarmState; updates?: UpdatesOptions; envFile?: string; cloudFetch?: typeof fetch } = {}): Promise<FastifyInstance> {
 	const server = Fastify({ logger: false, bodyLimit: 1_000_000 });
+	// Errors from routes reach Sentry when it was started (the real server, not the tests).
+	Sentry.setupFastifyErrorHandler(server);
 	await server.register(websocket);
 	// Read: this PC's own tiers file if there is one, else the shipped one. Write: always this PC's own.
 	const readTiers = () => readFileSync(o.tiersPath ?? currentTiers(), 'utf8');
@@ -504,6 +507,7 @@ export async function buildServer(app: App, o: { tiersPath?: string; webDir?: st
 }
 
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('index.ts')) {
+	startSentry();
 	const app = await createApp();
 	const warm: WarmState = {};
 	const server = await buildServer(app, { warm });
